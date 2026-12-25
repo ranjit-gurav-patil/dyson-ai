@@ -1,0 +1,16 @@
+{
+  "name": "MindBloom AI",
+  "short_name": "MindBloom",
+  "description": "A healthier mind. A better you.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF8F4",
+  "theme_color": "#2D5A4B",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

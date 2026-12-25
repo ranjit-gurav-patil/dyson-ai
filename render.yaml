@@ -1,0 +1,54 @@
+services:
+  # FastAPI Backend (Free Tier Web Service)
+  - type: web
+    name: mindbloom-ai-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false # Paste your free MongoDB Atlas M0 connection string in Render Dashboard
+      - key: MONGODB_DB_NAME
+        value: mindbloom_ai
+      - key: AI_PROVIDER
+        value: auto
+      - key: ALLOWED_ORIGINS
+        sync: false # e.g. https://mindbloom-ai.onrender.com
+      - key: FRONTEND_URL
+        sync: false # e.g. https://mindbloom-ai.onrender.com
+
+  # React + Vite Frontend (Free Static Site)
+  - type: web
+    name: mindbloom-ai
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false # e.g. https://mindbloom-ai-api.onrender.com
+      - key: VITE_SITE_URL
+        sync: false # e.g. https://mindbloom-ai.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
